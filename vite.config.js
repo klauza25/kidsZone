@@ -7,3 +7,9 @@ import tailwindcss from '@tailwindcss/vite'
 export default defineConfig({
   plugins: [react(),tailwindcss()],
 })
+"scripts": {
+  "start": "node server.js",
+  "dev": "nodemon server.js",
+  "build": "vite build"
+}
+  

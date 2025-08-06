@@ -1,33 +1,37 @@
 import React, { useState } from "react";
-import img1 from './assets/Fichier4.png'
+import img1 from './assets/Fichier4.png'; // ✅ Import correct
+import img2 from './assets/Fichier3.png';
+import img3 from './assets/Fichier6.svg';
+import img4 from './assets/react.svg';
+import img5 from './assets/dev.jpg';
+
+
 
 const Gallery = () => {
-  // Simuler des photos d'activités (tu pourras remplacer par tes vraies images)
+  // Utilise img1 comme valeur, pas comme chaîne
   const photos = [
-    { id: 1, src: `{img1}`, alt: "Atelier informatique" },
-    { id: 2, src: "/gallery/activity2.jpg", alt: "Jeux éducatifs" },
-    { id: 3, src: "/gallery/activity3.jpg", alt: "Développement personnel" },
-    { id: 4, src: "/gallery/activity4.jpg", alt: "Club robotique" },
-    { id: 5, src: "/gallery/activity5.jpg", alt: "Arts plastiques" },
-    { id: 6, src: "/gallery/activity6.jpg", alt: "Présentation orale" },
-    { id: 7, src: "/gallery/activity7.jpg", alt: "Jeu de rôle" },
-    { id: 8, src: "/gallery/activity8.jpg", alt: "Anniversaire au centre" },
+    { id: 1, src: img1, alt: "Atelier informatique" }, // ✅ Bonne utilisation
+    { id: 2, src: img2, alt: "Jeux éducatifs" },
+    { id: 3, src: img3, alt: "Développement personnel" },
+    { id: 4, src: img4, alt: "Club robotique" },
+    { id: 5, src: img5, alt: "Arts plastiques" },
+    { id: 6, src: "./assets/Fichier5.png", alt: "Présentation orale" },
+    { id: 7, src: "./assets/Fichier6.png", alt: "Jeu de rôle" },
+    { id: 8, src: "./assets/Fichier7.png", alt: "Anniversaire au centre" },
   ];
 
   const [selectedImage, setSelectedImage] = useState(null);
 
-  // Ouvrir la modale
   const openModal = (photo) => {
     setSelectedImage(photo);
   };
 
-  // Fermer la modale
   const closeModal = () => {
     setSelectedImage(null);
   };
 
   return (
-    <section className="py-16 bg-gray-50">
+    <section className="py-16 m-20 bg-gray-50">
       <div className="container mx-auto px-6">
         {/* Titre */}
         <div className="text-center mb-12">
@@ -40,7 +44,7 @@ const Gallery = () => {
         </div>
 
         {/* Grille de photos */}
-        <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4">
+        <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-3 gap-4">
           {photos.map((photo) => (
             <div
               key={photo.id}
@@ -50,13 +54,13 @@ const Gallery = () => {
               <img
                 src={photo.src}
                 alt={photo.alt}
-                className="w-full h-48 object-cover"
+                className="w-full h-48 object-fill"
                 onError={(e) => {
                   e.target.src = "https://placehold.co/300x200/FFD700/000000?text=Photo";
                 }}
               />
               {/* Overlay au survol */}
-              <div className="absolute inset-0 bg-black bg-opacity-0 group-hover:bg-opacity-40 transition-all duration-300 flex items-center justify-center">
+              <div className="absolute inset-0  bg-opacity-50 group-hover:bg-opacity-40 transition-all duration-300 flex items-center justify-center">
                 <p className="text-white font-medium opacity-0 group-hover:opacity-100 transition-opacity">
                   {photo.alt}
                 </p>
